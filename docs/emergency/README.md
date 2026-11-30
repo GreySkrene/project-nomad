@@ -3,6 +3,9 @@
 This directory contains the measured reports and test evidence behind the
 [Family Emergency Library Profile](../../EMERGENCY_LIBRARY_PROFILE.md).
 
+- [Public project overview](PUBLIC_PROJECT_OVERVIEW.md) — a visitor-friendly account
+  of what was downloaded, where it came from, what was tried or rejected, every major
+  software/UI improvement, the publish boundary, screenshots, and reproduction steps.
 - [Setup report](NOMAD_SETUP_REPORT.md) — installed services, storage, content,
   verified limitations, and remaining offline tests.
 - [Completion plan](NOMAD_COMPLETION_PLAN.md) — resumable checklist and current

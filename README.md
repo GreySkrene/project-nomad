@@ -21,6 +21,7 @@ Project NOMAD is a self-contained, offline-first knowledge and education server 
 > extraction, a source-first emergency workflow, and a reproducible curated
 > library. Downloaded maps, ZIM archives, PDFs, credentials, and other personal
 > runtime data are not included. Start with the
+> [public project overview](docs/emergency/PUBLIC_PROJECT_OVERVIEW.md), the
 > [Family Emergency Library Profile](EMERGENCY_LIBRARY_PROFILE.md), the
 > [measured setup report](docs/emergency/NOMAD_SETUP_REPORT.md), and the
 > [machine-readable library list](collections/emergency-family-library.json).
