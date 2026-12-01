@@ -310,6 +310,17 @@ one alternate, the 2026-11-23 snapshot label, and `liveConditionsIncluded: false
 Only `nomad_admin` was recreated for this update; the routing engine and stored content
 services remained running.
 
+On 2026-11-30 a later MapLibre 6 compatibility regression was reproduced: route
+calculation and view fitting succeeded, but the line did not render and the browser
+threw `Cannot read properties of undefined (reading 'center')`. The root cause was the
+`react-map-gl` 8.1.0 adapter reading MapLibre's removed internal `map.transform`
+property. Updating the adapter to 8.1.3 retained MapLibre 6.19.0 and its sanitizer fix.
+The deployed West Jordan-to-Marysvale visual regression then rendered the orange
+181.3-mile route, counted 4,146 route-colored pixels outside the control panel, and
+recorded zero browser exceptions and zero console errors. The production build and all
+17 focused routing tests passed. The rollback Compose file is
+`/opt/project-nomad/compose.yml.pre-routing-fix-20261130`.
+
 Address-search preflight found that the official Photon service has no Utah/Idaho or
 western-state prebuilt database. The smallest applicable Photon 1.x dump is the whole
 USA at 10,615,473,970 compressed bytes, and Photon requires overlapping old/new

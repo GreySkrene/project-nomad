@@ -58,6 +58,16 @@ The same interface provides spelling assistance and can narrow the scope to one 
 
 This source-first path is the intended safety-critical workflow: find a relevant passage, inspect the issuing organization and publication date, then read and cite the original page instead of relying on a generated summary.
 
+### Offline routes render on the detailed map
+
+<p align="center">
+  <img src="docs/emergency/images/offline-route-planner.png" width="100%" alt="Project NOMAD displaying a fully offline West Jordan to Marysvale route on the detailed Utah map"/>
+  <br/>
+  <em>A live local West Jordan-to-Marysvale calculation rendered the selected 181.3-mile route over the installed vector map. The private Utah/Idaho graph, route preferences, directions, and map overlay work without an AI model.</em>
+</p>
+
+Routes are snapshot-based. They do not include live closures, evacuation orders, traffic, fires, weather, or road damage, so the interface keeps that warning next to both the map and directions.
+
 <details>
 <summary><strong>See the model-free household readiness planner</strong></summary>
 
@@ -99,8 +109,6 @@ Downloaded maps, ZIM archives, PDFs, credentials, personal plans, and runtime da
 
 > [!IMPORTANT]
 > Stored maps, weather material, road information, medical documents, drug labels, and hazard guidance are snapshots. They do not contain current closures, alerts, evacuation orders, recalls, fires, contamination notices, or patient-specific medical advice. NOMAD has no built-in authentication and should not be exposed directly to the public internet.
->
-> **Current development limitation:** local route calculation, alternatives, directions, and export work, but the selected-route line is not rendering with the present MapLibre 6.19.0/react-map-gl 8.1.0 pair. The reproduced dependency regression is recorded in the [completion plan](docs/emergency/NOMAD_COMPLETION_PLAN.md); the route-planner screenshot is intentionally withheld until the visual path passes again.
 
 ### Project records
 

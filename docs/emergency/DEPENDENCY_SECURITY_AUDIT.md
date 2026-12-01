@@ -24,8 +24,11 @@ where the application path was inspected and tested.
 
 - `maplibre-gl` 4.7.1 -> 6.19.0. This removes the critical DOM sanitizer bypass.
   NOMAD now uses the v6 ESM namespace import and emits the MapLibre worker as a local,
-  versioned Vite asset. A 12-second deployed Edge render displayed the offline vector
-  map, saved pins, controls, attribution, and safety warning without runtime exceptions.
+  versioned Vite asset. `react-map-gl` 8.1.0 -> 8.1.3 adds the matching MapLibre v6
+  camera adapter; the older adapter read the internal `map.transform` property removed
+  by MapLibre v6. A deployed visual regression displayed the offline vector map and
+  the 181.3-mile selected route with 4,146 route-colored pixels and no browser or
+  console exceptions.
 - `sharp` 0.34.5 -> 0.35.5. This removes the inherited libvips/libheif/librsvg high
   findings. The Linux image generated a PNG successfully after deployment.
 - `tar` 7.5.16 -> 7.5.23, removing the critical archive parsing/decompression findings.
@@ -70,6 +73,8 @@ Until those migrations are tested, keep NOMAD local/LAN-only and do not expose p
 - Native Linux Sharp PNG generation: passed (96-byte test image).
 - Deployed MapLibre v6 browser render: passed with offline PMTiles and no exceptions.
 - Live West Jordan-to-Marysvale route: 181.2968 miles plus one alternate.
+- Route-overlay visual gate: 4,146 route-colored map pixels; zero browser and console
+  errors. The repeatable command is `npm run audit:routing-overlay`.
 
 Relevant advisories include the
 [MapLibre sanitizer bypass](https://github.com/advisories/GHSA-jrc7-96c5-q579),

@@ -47,18 +47,15 @@ download and show the exact deletion target before deleting data.
    inventories, manifests, hashes, Kiwix, and Qdrant are reconciled. The remaining
    cleanup gate is the physically disconnected/reboot acceptance test.
 
-7. [!] **Route overlay regression** — a 2026-11-30 live README capture calculated the
-   181.3-mile West Jordan-to-Marysvale primary route and alternate, displayed both
-   summaries and the turn list, and correctly fit the map to Utah, but no selected or
-   alternate route line rendered. The browser emitted repeated `TypeError: Cannot read
-   properties of undefined (reading 'center')` exceptions from react-map-gl's camera
-   adapter. The installed `react-map-gl` 8.1.0 adapter reads
-   `this._map.transform`, while MapLibre 6.19.0 moved state behind its new map store;
-   commit `e2955a3` upgraded MapLibre from 4.7.1 without changing react-map-gl. Pin a
-   proven compatible pair or adopt the matching adapter, then add a visual regression
-   assertion and only afterward publish the route-planner README screenshot. Route API
-   calculation/export remains functional; the missing overlay is a user-facing release
-   blocker, not a cosmetic screenshot issue.
+7. [x] **Route overlay regression** — fixed on 2026-11-30 by updating `react-map-gl`
+   from 8.1.0 to 8.1.3, whose MapLibre adapter supports the v6 removal of the internal
+   `map.transform` property by reconstructing camera state through public getters. A
+   repeatable headless-Edge visual test now calculates the real 181.3-mile West
+   Jordan-to-Marysvale route, fails on browser/console exceptions, captures the map,
+   and requires at least 250 route-colored pixels outside the controls. The deployed
+   run found 4,146 pixels, zero exceptions, and zero console errors; the verified
+   screenshot is published in the README. Evidence is in
+   `evidence/route-overlay-regression-20261130.json`.
 
 Do not disturb LM Studio during this work unless the user explicitly releases it from
 the separate project. Content and UI validation do not require local generation.
@@ -529,9 +526,10 @@ and UI-only rollbacks are also retained).
 
 ### P1 — final operational proof and storage
 
-- [ ] Repair and visually regression-test the MapLibre route overlay before claiming
-  the final offline route experience. The 2026-11-30 live reproduction and exact
-  dependency mismatch are recorded in the resume queue above.
+- [x] Repair and visually regression-test the MapLibre route overlay. The deployed
+  2026-11-30 West Jordan-to-Marysvale test rendered the 181.3-mile selected route,
+  counted 4,146 route-colored map pixels, and recorded zero browser or console errors.
+  `npm run audit:routing-overlay -- <base-url> [screenshot-path]` is the regression gate.
 - [x] Add a local-only, model-free acceptance harness for the reboot/disconnected
   session. `install/test_offline_readiness.ps1` checks NOMAD, zero unfinished
   downloads, Kiwix inventory/reader, Kolibri guest access, map archives, routing
