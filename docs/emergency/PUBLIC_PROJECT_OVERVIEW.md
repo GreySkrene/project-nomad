@@ -196,6 +196,15 @@ and the [LibreTexts chapter captures](evidence/libretexts-cellular-15s.png).
 
 ### Offline article search
 
+![Cross-library search above an offline WikiMed article](images/library-reader-advanced-search-splint.png)
+
+The live reader keeps ranked search, the current source, snapshot warning, original
+view, and save controls visible above the archived article. The screenshot searches
+all installed article libraries for `splint` and shows WikiMed, MedlinePlus, and
+complete-Wikipedia results without replacing the open source page.
+
+### Standalone Kiwix landing search
+
 ![Offline title-first Kiwix search](evidence/kiwix-smart-search-live.png)
 
 The launcher icon source and preview are in [`launcher/`](../../launcher/).

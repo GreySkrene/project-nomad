@@ -38,20 +38,22 @@ This GreySkrene fork adapts NOMAD into a source-first family emergency workstati
 | **Run it on Windows** | A small launcher can start, open, inspect, and stop the stack and includes a real NOMAD taskbar icon. Guest-first Kolibri access removes the normal login stop while preserving administration. |
 | **Make failures visible** | Loading, empty, partial, failed, stale-snapshot, title-only, optional-AI, and unavailable-routing states are distinct. A repeatable mobile/accessibility audit covers 31 user-facing surfaces at 390 × 844. |
 
-### Search and source reading
+### Advanced search stays above the source
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/emergency/evidence/kiwix-smart-search-live.png" alt="Offline spelling-aware Kiwix article search"/></td>
-    <td width="50%"><img src="docs/emergency/images/ui-upgrade-docs-final.png" alt="Project NOMAD Field Manual documentation theme"/></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Offline article search</strong><br/>Title-first results, spelling assistance, and full-text fallback.</td>
-    <td align="center"><strong>Field Manual presentation</strong><br/>A consistent source-oriented reading interface.</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/emergency/images/library-reader-advanced-search-splint.png" width="100%" alt="Cross-library ranked search above the offline WikiMed splint article"/>
+  <br/>
+  <em>A real offline query across every installed article library. Medical and task-oriented results stay above the original WikiMed article, with its source identity, snapshot warning, full-text fallback, and save controls intact.</em>
+</p>
 
-The screenshot is one captured search state; the later deployed search also queries every installed archive, applies emergency-aware ranking, and links saved-document results to the matching page. The evidence behind those claims is in the [setup report](docs/emergency/NOMAD_SETUP_REPORT.md) and [content audit](docs/emergency/CONTENT_AUDIT.md).
+The same interface provides spelling assistance and can narrow the scope to one archive. Saved PDF and Markdown originals use a separate passage index so results can link to the matching page. The evidence behind those claims is in the [setup report](docs/emergency/NOMAD_SETUP_REPORT.md) and [content audit](docs/emergency/CONTENT_AUDIT.md).
+
+<details>
+<summary><strong>See the Field Manual documentation style</strong></summary>
+
+![Project NOMAD Field Manual documentation theme](docs/emergency/images/ui-upgrade-docs-final.png)
+
+</details>
 
 ## Verified emergency profile
 
