@@ -4,15 +4,16 @@ This fork turns Project NOMAD into a practical family emergency reference for
 periods without internet or cellular service. The build favors trustworthy,
 searchable sources over collecting the largest possible archive.
 
-The profile is designed around a **100 GiB content ceiling**. Its measured
-installed target is approximately **76 GiB**:
+The profile is designed around a **100 GiB content ceiling**. Its latest measured
+logical storage is approximately **80.4 GiB**:
 
 | Content | Approximate size | Purpose |
 |---|---:|---|
 | Kiwix libraries | 36.92 GiB (18 archives) | Medicine, official preparedness, repair, gardening, food, and general reference |
-| USA/Canada/Mexico vector map | 32 GiB | Detailed offline road and terrain viewing through zoom 15 |
+| USA/Canada/Mexico vector maps | About 34 GiB | Detailed offline road and terrain viewing through zoom 15, including the British Columbia repair overlay |
 | Kolibri education | 6.3 GiB | Selected science, practical-skills, and Khan Academy material |
 | Authoritative/source documents | 0.9 GiB | Official emergency plans, manuals, quick references, and validated medical replacements |
+| Utah/Idaho routing | 1.40 GiB | Local graph, source data, and support databases for coordinate/pin routing |
 
 The exact Kiwix selection, URLs, byte sizes, and rationale are stored in
 [`collections/emergency-family-library.json`](collections/emergency-family-library.json).

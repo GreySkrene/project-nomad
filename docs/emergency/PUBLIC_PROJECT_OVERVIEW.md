@@ -42,8 +42,8 @@ The complete machine-readable records are:
 
 ## What was downloaded and why
 
-The measured installed target is about **76 GiB**, under the requested 100 GiB
-ceiling. The payload itself is not stored in Git.
+The latest measured logical storage is about **80.4 GiB**, under the requested
+100 GiB ceiling. The payload itself is not stored in Git.
 
 | Installed class | Measured size/state | Original source | Emergency role |
 |---|---:|---|---|
