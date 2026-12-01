@@ -1,6 +1,6 @@
 # Project NOMAD completion plan
 
-Last updated: 2026-11-25 (America/Denver)
+Last updated: 2026-11-30 (America/Denver)
 
 Status key: `[x]` verified complete, `[-]` in progress, `[ ]` not started, `[!]` blocked or needs a decision.
 
@@ -46,6 +46,19 @@ download and show the exact deletion target before deleting data.
 6. [-] **Cleanup after replacements** — the 239-byte verification artifact is removed;
    inventories, manifests, hashes, Kiwix, and Qdrant are reconciled. The remaining
    cleanup gate is the physically disconnected/reboot acceptance test.
+
+7. [!] **Route overlay regression** — a 2026-11-30 live README capture calculated the
+   181.3-mile West Jordan-to-Marysvale primary route and alternate, displayed both
+   summaries and the turn list, and correctly fit the map to Utah, but no selected or
+   alternate route line rendered. The browser emitted repeated `TypeError: Cannot read
+   properties of undefined (reading 'center')` exceptions from react-map-gl's camera
+   adapter. The installed `react-map-gl` 8.1.0 adapter reads
+   `this._map.transform`, while MapLibre 6.19.0 moved state behind its new map store;
+   commit `e2955a3` upgraded MapLibre from 4.7.1 without changing react-map-gl. Pin a
+   proven compatible pair or adopt the matching adapter, then add a visual regression
+   assertion and only afterward publish the route-planner README screenshot. Route API
+   calculation/export remains functional; the missing overlay is a user-facing release
+   blocker, not a cosmetic screenshot issue.
 
 Do not disturb LM Studio during this work unless the user explicitly releases it from
 the separate project. Content and UI validation do not require local generation.
@@ -516,6 +529,9 @@ and UI-only rollbacks are also retained).
 
 ### P1 — final operational proof and storage
 
+- [ ] Repair and visually regression-test the MapLibre route overlay before claiming
+  the final offline route experience. The 2026-11-30 live reproduction and exact
+  dependency mismatch are recorded in the resume queue above.
 - [x] Add a local-only, model-free acceptance harness for the reboot/disconnected
   session. `install/test_offline_readiness.ps1` checks NOMAD, zero unfinished
   downloads, Kiwix inventory/reader, Kolibri guest access, map archives, routing

@@ -48,6 +48,25 @@ This GreySkrene fork adapts NOMAD into a source-first family emergency workstati
 
 The same interface provides spelling assistance and can narrow the scope to one archive. Saved PDF and Markdown originals use a separate passage index so results can link to the matching page. The evidence behind those claims is in the [setup report](docs/emergency/NOMAD_SETUP_REPORT.md) and [content audit](docs/emergency/CONTENT_AUDIT.md).
 
+### Search results open on the original page
+
+<p align="center">
+  <img src="docs/emergency/images/page-cited-who-pdf-reader.png" width="100%" alt="Project NOMAD opening WHO Basic Emergency Care directly to the fracture immobilization guidance on page 191"/>
+  <br/>
+  <em>The saved-document search deep-links to page 191 of the locally stored WHO Basic Emergency Care workbook. The offline reader keeps page navigation, full-document search, zoom, citation copying, and the original download together.</em>
+</p>
+
+This source-first path is the intended safety-critical workflow: find a relevant passage, inspect the issuing organization and publication date, then read and cite the original page instead of relying on a generated summary.
+
+<details>
+<summary><strong>See the model-free household readiness planner</strong></summary>
+
+![Project NOMAD household water, food, medication, and readiness planner](docs/emergency/images/household-readiness-planner.png)
+
+The illustrative two-person profile shows transparent seven-day water and calorie arithmetic, medication reserve, prioritized gaps, backup/export controls, and a printable summary. The planner remains browser-local and requires neither internet access nor an AI model.
+
+</details>
+
 <details>
 <summary><strong>See the Field Manual documentation style</strong></summary>
 
@@ -80,6 +99,8 @@ Downloaded maps, ZIM archives, PDFs, credentials, personal plans, and runtime da
 
 > [!IMPORTANT]
 > Stored maps, weather material, road information, medical documents, drug labels, and hazard guidance are snapshots. They do not contain current closures, alerts, evacuation orders, recalls, fires, contamination notices, or patient-specific medical advice. NOMAD has no built-in authentication and should not be exposed directly to the public internet.
+>
+> **Current development limitation:** local route calculation, alternatives, directions, and export work, but the selected-route line is not rendering with the present MapLibre 6.19.0/react-map-gl 8.1.0 pair. The reproduced dependency regression is recorded in the [completion plan](docs/emergency/NOMAD_COMPLETION_PLAN.md); the route-planner screenshot is intentionally withheld until the visual path passes again.
 
 ### Project records
 
